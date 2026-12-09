@@ -1,35 +1,38 @@
-# BRISK — Cybersecurity Reimagined
+# BRISK — Cybersecurity + Digital Products
 
-Next.js 14 (App Router) marketing site for BRISK cybersecurity.
+BRISK's responsive marketing website, built with the Next.js App Router.
 
 ## Stack
 
-- Next.js 14 App Router
+- Next.js 15 App Router
 - Tailwind CSS (custom BRISK theme)
-- Framer Motion
-- Lucide React
+- React 18
+- Framer Motion, GSAP, and Lenis
 
 ## Getting started
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
+Use Node.js 18.18 or newer.
+
 ## Hero video
 
-Place your hero loop at:
+The hero plays `public/videos/hero-loop.mp4`. The original `hero.mp4` source is
+kept for regenerating the loop when the footage is updated.
 
-```
-public/videos/hero.mp4
-```
-
-Until the file is present, the hero falls back to a dark navy CSS gradient.
-
-## Build
+## Verify and deploy
 
 ```bash
+npm run lint
+npm run typecheck
 npm run build
+npm start
 ```
+
+The production server should be served over HTTPS. Public routes, metadata,
+the sitemap, and security headers are configured in the app.

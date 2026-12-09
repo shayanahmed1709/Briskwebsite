@@ -10,11 +10,11 @@ module.exports = {
       colors: {
         "brisk-mist": "#F5F9FC",
         "brisk-sky": "#E8F3FB",
-        "brisk-ink": "#0B1B33",
+        "brisk-ink": "#080B12",
         "brisk-steel": "#5B6B7C",
         "brisk-blue": "#2F6BFF",
         "brisk-cyan": "#00C2FF",
-        "brisk-lime": "#C8FF41",
+        "brisk-lime": "#00C2FF",
         "brisk-glass": "rgba(255,255,255,0.55)",
         /* keep legacy token names remapped for safety */
         "brisk-dark": "#0B1B33",

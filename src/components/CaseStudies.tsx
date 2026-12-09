@@ -1,85 +1,69 @@
-"use client";
-
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-
-const cases = [
-  {
-    tag: "Finance",
-    title: "Global payments platform",
-    metric: "92%",
-    metricLabel: "faster containment",
-    body: "Cut mean-time-to-contain from 4 hours to under 20 minutes by wiring BRISK playbooks into their existing SIEM and endpoint fleet.",
-  },
-  {
-    tag: "Healthcare",
-    title: "Regional hospital network",
-    metric: "0",
-    metricLabel: "ransomware dwell days",
-    body: "Blocked a lateral ransomware attempt mid-spread. Auto-isolation + identity freeze kept clinical systems online through the incident.",
-  },
-  {
-    tag: "Technology",
-    title: "Series C SaaS unicorn",
-    metric: "40%",
-    metricLabel: "SOC ticket reduction",
-    body: "AI triage filtered low-fidelity noise so analysts focused on real threats — unlocking SOC 2 Type II without adding headcount.",
-  },
-];
+import { caseStudies } from "@/data/siteContent";
+import Link from "next/link";
+import TextAnimate from "@/components/ui/TextAnimate";
 
 export default function CaseStudies() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-
   return (
-    <div className="bg-brisk-sky py-[120px]">
+    <div className="bg-brisk-sky py-20 md:py-28">
       <div className="mx-auto max-w-[1200px] px-6 md:px-10">
-        <div className="mb-14 max-w-xl">
+        <div className="mb-12 max-w-2xl">
           <div className="mb-4 flex items-center gap-3">
             <span className="h-px w-8 bg-brisk-cyan" />
             <span className="font-body text-xs font-medium tracking-[0.15em] text-brisk-cyan">
               Case Studies
             </span>
           </div>
-          <h2 className="font-display text-3xl text-brisk-ink md:text-4xl" style={{ fontWeight: 700 }}>
-            Outcomes that speak in metrics.
+          <h2 className="font-display text-3xl font-bold uppercase text-brisk-ink md:text-4xl">
+            <TextAnimate>Outcomes that speak in metrics.</TextAnimate>
           </h2>
+          <p className="mt-4 font-body text-sm leading-relaxed text-brisk-steel">
+            Real problems, real clients, and measurable results from BRISK&apos;s
+            cybersecurity and digital product work.
+          </p>
         </div>
 
-        <div ref={ref} className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {cases.map((c, i) => (
-            <motion.article
-              key={c.title}
-              initial={{ opacity: 0, y: 28 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.12 }}
-              className="flex flex-col rounded-[28px] border border-white/80 p-7 shadow-soft"
-              style={{
-                background: "rgba(255,255,255,0.55)",
-                backdropFilter: "blur(24px)",
-                WebkitBackdropFilter: "blur(24px)",
-              }}
-            >
-              <span className="mb-4 inline-flex w-fit rounded-full border border-brisk-cyan/30 bg-brisk-cyan/5 px-3 py-1 font-body text-[11px] font-medium tracking-wide text-brisk-cyan">
-                {c.tag}
-              </span>
-              <h3 className="font-display text-lg text-brisk-ink" style={{ fontWeight: 600 }}>
-                {c.title}
-              </h3>
-              <div className="mt-5">
-                <p className="font-display text-4xl text-brisk-cyan" style={{ fontWeight: 700 }}>
-                  {c.metric}
+        <div className="grid gap-6 md:grid-cols-3">
+          {caseStudies.map((study, index) => {
+            const isCyan = index === 1;
+
+            return (
+              <article
+                key={study.title}
+                className={`brisk-card-surface brisk-hover-card home-metric-card flex min-h-[330px] flex-col rounded-[24px] p-7 text-white ${
+                  isCyan ? "home-metric-card--cyan" : ""
+                }`}
+              >
+                <p className="home-metric-card__accent font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-brisk-cyan">
+                  {study.tag}
                 </p>
-                <p className="mt-1 font-body text-xs text-brisk-steel">
-                  {c.metricLabel}
+                <h3 className="home-metric-card__title mt-3 font-display text-xl font-bold uppercase leading-tight">
+                  {study.title}
+                </h3>
+                <p className="home-metric-card__muted mt-2 font-body text-xs text-white/55">
+                  {study.client}
                 </p>
-              </div>
-              <p className="mt-5 font-body text-sm leading-relaxed text-brisk-steel">
-                {c.body}
-              </p>
-            </motion.article>
-          ))}
+                <p className="home-metric-card__body mt-5 font-body text-sm leading-relaxed text-white/75">
+                  {study.challenge}
+                </p>
+                <div className="home-metric-card__footer mt-auto border-t border-white/15 pt-5">
+                  <p className="home-metric-card__accent font-display text-3xl font-bold text-brisk-cyan">
+                    {study.metric}
+                  </p>
+                  <p className="home-metric-card__muted mt-1 font-body text-xs text-white/60">
+                    {study.metricLabel}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
         </div>
+
+        <Link
+          href="/case-studies"
+          className="mt-8 inline-flex font-body text-sm font-semibold text-brisk-blue transition-colors hover:text-brisk-cyan"
+        >
+          Read the Full Case Studies <span aria-hidden="true" className="ml-2">-&gt;</span>
+        </Link>
       </div>
     </div>
   );
