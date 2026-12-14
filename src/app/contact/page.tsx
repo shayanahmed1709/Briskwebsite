@@ -1,4 +1,5 @@
 import ContactForm from "@/components/ContactForm";
+import SocialLinks from "@/components/SocialLinks";
 import { contactDetails } from "@/data/siteContent";
 import TextAnimate from "@/components/ui/TextAnimate";
 import { createPageMetadata } from "@/lib/metadata";
@@ -118,6 +119,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             >
               Message us on WhatsApp <span aria-hidden="true" className="ml-2">-&gt;</span>
             </a>
+            <SocialLinks className="mt-5" variant="light" />
             <p className="mt-4 font-body text-xs leading-relaxed text-brisk-steel">
               {contactDetails.hours}
             </p>
