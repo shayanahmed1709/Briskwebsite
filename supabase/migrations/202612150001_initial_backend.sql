@@ -105,15 +105,15 @@ as $$
 declare
   current_count integer;
 begin
-  if submission_type not in ('lead', 'booking', 'newsletter') then
+  if $2 not in ('lead', 'booking', 'newsletter') then
     return false;
   end if;
 
   insert into public.submission_limits (
     fingerprint, submission_type, window_started_at, submissions
   )
-  values (fingerprint, submission_type, date_trunc('minute', now()), 1)
-  on conflict (fingerprint, submission_type) do update
+  values ($1, $2, date_trunc('minute', now()), 1)
+  on conflict on constraint submission_limits_pkey do update
   set
     window_started_at = case
       when public.submission_limits.window_started_at < now() - interval '15 minutes'

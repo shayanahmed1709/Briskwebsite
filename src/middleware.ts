@@ -4,13 +4,16 @@ import { createServerClient } from "@supabase/ssr";
 export async function middleware(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const isDevelopment = process.env.NODE_ENV === "development";
+  const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL
+    ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin
+    : "";
   const policy = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://connect.facebook.net${isDevelopment ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
     "media-src 'self' blob:",
-    "connect-src 'self' https://www.facebook.com https://connect.facebook.net https://graph.facebook.com",
+    `connect-src 'self' ${supabaseOrigin} https://www.facebook.com https://connect.facebook.net https://graph.facebook.com`,
     "img-src 'self' data: blob: https://www.facebook.com https://connect.facebook.net",
     "object-src 'none'",
     "base-uri 'self'",

@@ -14,7 +14,7 @@ const links = [
   { id: "case-studies", label: "Case Studies", href: "/case-studies" },
   { id: "industries", label: "Industries", href: "/industries" },
   { id: "threat-intelligence", label: "Threat Intelligence", href: "/threat-intelligence" },
-  { id: "contact", label: "Contact", href: "/contact" },
+  { id: "case-study-cta", label: "Case Study", href: "/case-studies" },
 ];
 
 export default function Nav() {
@@ -150,12 +150,12 @@ export default function Nav() {
             <span className="mobile-menu-button__label" aria-hidden="true">MENU</span>
           </button>
           <ActionLink
-            href="/case-studies"
+            href="/portal/signup"
             variant="glass"
             className="hidden sm:inline-flex"
             frontClassName="px-5 py-2.5 font-body text-sm font-semibold shadow-soft"
           >
-            CASE STUDIES
+            SIGN UP
           </ActionLink>
           <ActionLink
             href="/contact"
@@ -163,7 +163,7 @@ export default function Nav() {
             className="hidden sm:inline-flex"
             frontClassName="px-5 py-2.5 font-body text-sm font-semibold shadow-soft"
           >
-            GET PROTECTED
+            CONTACT
           </ActionLink>
         </div>
 
@@ -184,6 +184,24 @@ export default function Nav() {
               </Link>
             </li>
           ))}
+          <li>
+            <Link
+              href="/portal/signup"
+              onClick={() => setIsMenuOpen(false)}
+              className="block rounded-md px-4 py-3 font-body text-sm font-semibold text-brisk-cyan transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brisk-cyan"
+            >
+              Sign Up
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/contact"
+              onClick={() => setIsMenuOpen(false)}
+              className="block rounded-md px-4 py-3 font-body text-sm font-semibold text-white/90 transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brisk-cyan"
+            >
+              Contact
+            </Link>
+          </li>
         </ul>
       </nav>
     </motion.header>
