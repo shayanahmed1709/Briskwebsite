@@ -138,7 +138,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             </p>
           </div>
           <a
-            href="/contact?service=assessment#contact-form"
+            href="/book-assessment"
             className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-brisk-cyan px-5 py-3 font-body text-sm font-semibold text-brisk-ink transition-colors hover:bg-white"
           >
             Request assessment <span aria-hidden="true" className="ml-2">-&gt;</span>

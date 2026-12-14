@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/threat-intelligence`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/case-studies`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/contact`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/book-assessment`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/privacy-policy`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${siteUrl}/terms`, changeFrequency: "yearly", priority: 0.3 },
   ];

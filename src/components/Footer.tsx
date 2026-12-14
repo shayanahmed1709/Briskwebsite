@@ -84,36 +84,43 @@ function SocialIconLink({
 export default function Footer() {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error" | "">("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubscribe(event: FormEvent<HTMLFormElement>) {
+  async function handleSubscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) {
       setMessageType("error");
-      setMessage("Enter a valid email address to continue.");
+      setMessage("Enter a valid email address and consent to updates.");
       return;
     }
 
     const formData = new FormData(form);
-    const email = formData.get("email");
-
-    if (typeof email !== "string" || !email) {
-      setMessageType("error");
-      setMessage("Enter a valid email address to continue.");
-      return;
-    }
-
-    const subject = encodeURIComponent("BRISK email updates");
-    const body = encodeURIComponent(
-      `Please contact me about email updates. My email address is ${email}.`,
-    );
+    const email = String(formData.get("email") ?? "").trim();
+    setIsSubmitting(true);
     try {
-      window.location.href = `mailto:${contactDetails.email}?subject=${subject}&body=${body}`;
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          consent: formData.get("newsletter-consent") === "on",
+        }),
+      });
+      const result = (await response.json()) as { success?: boolean; error?: string };
+      if (!response.ok) throw new Error(result.error ?? "Unable to save your subscription.");
       setMessageType("success");
-      setMessage("Your email app should open with a draft. Send it there to request updates.");
-    } catch {
+      setMessage("You're subscribed to BRISK updates.");
+      form.reset();
+    } catch (error) {
       setMessageType("error");
-      setMessage(`We couldn't open your email app. Please email ${contactDetails.email} directly.`);
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : `We couldn't save your subscription. Contact ${contactDetails.email}.`,
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -230,29 +237,41 @@ export default function Footer() {
           <form
             noValidate
             onSubmit={handleSubscribe}
-            className="mt-4 flex gap-2"
+            className="mt-4 space-y-3"
           >
             <label className="sr-only" htmlFor="footer-email">
               Your email address
             </label>
-            <SmoothInput
-              id="footer-email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              wrapperClassName="min-w-0 flex-1"
-            />
-            <button
-              type="submit"
-              className="brisk-action brisk-action--cyan inline-flex"
-            >
-              <span className="brisk-action__shadow" aria-hidden="true" />
-              <span className="brisk-action__edge" aria-hidden="true" />
-              <span className="brisk-action__front px-5 py-3 font-body text-sm font-semibold">
-                PREPARE EMAIL
-              </span>
-            </button>
+            <div className="flex min-w-0 gap-2">
+              <SmoothInput
+                id="footer-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                wrapperClassName="min-w-0 flex-1"
+              />
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="brisk-action brisk-action--cyan inline-flex shrink-0"
+              >
+                <span className="brisk-action__shadow" aria-hidden="true" />
+                <span className="brisk-action__edge" aria-hidden="true" />
+                <span className="brisk-action__front px-4 py-3 font-body text-xs font-semibold">
+                  {isSubmitting ? "SENDING..." : "SUBSCRIBE"}
+                </span>
+              </button>
+            </div>
+            <label className="flex items-start gap-2 font-body text-[11px] leading-relaxed text-white/65">
+              <input
+                type="checkbox"
+                name="newsletter-consent"
+                required
+                className="mt-0.5 accent-[#00c2ff]"
+              />
+              I agree to receive occasional BRISK updates. I can withdraw consent by contacting BRISK.
+            </label>
           </form>
           <p
             role={messageType === "error" ? "alert" : message ? "status" : undefined}
@@ -261,7 +280,7 @@ export default function Footer() {
               messageType === "error" ? "text-red-300" : "text-white/55"
             }`}
           >
-            {message || "This opens an email draft; the website does not store your address."}
+            {message || "Your email is stored only after you opt in to updates."}
           </p>
         </div>
       </div>
@@ -270,9 +289,10 @@ export default function Footer() {
         <div className="mx-auto flex max-w-[1200px] flex-col gap-3 px-6 py-4 font-body text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between sm:gap-4 md:px-10 md:py-5">
           <p>© {new Date().getFullYear()} BRISK. ALL RIGHTS RESERVED.</p>
           <nav aria-label="Legal">
-            <ul className="flex gap-5">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
               <li><Link className="transition-colors hover:text-white" href="/privacy-policy">PRIVACY POLICY</Link></li>
               <li><Link className="transition-colors hover:text-white" href="/terms">TERMS &amp; CONDITIONS</Link></li>
+              <li><button type="button" className="transition-colors hover:text-white" onClick={() => window.dispatchEvent(new Event("brisk:open-consent"))}>COOKIE PREFERENCES</button></li>
             </ul>
           </nav>
         </div>

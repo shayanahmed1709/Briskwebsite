@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CookieBanner from "@/components/CookieBanner";
+import MetaPixel from "@/components/MetaPixel";
 import ReactLenis from "lenis/react";
 import { contactDetails } from "@/data/siteContent";
 import "lenis/dist/lenis.css";
@@ -81,6 +82,7 @@ export default async function RootLayout({
           {children}
           <Footer />
           <CookieBanner />
+          <MetaPixel />
         </ReactLenis>
       </body>
     </html>

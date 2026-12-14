@@ -40,13 +40,12 @@ export default function PrivacyPolicyPage() {
               1. Information We Collect
             </h2>
             <p className="mt-3 font-body text-sm leading-relaxed text-brisk-steel">
-              Information you provide directly may include your name, email,
-              phone number, company, project details, and communications sent
-              through email or WhatsApp. The website contact form prepares a
-              draft in your email app; it does not transmit or store form
-              submissions itself. The privacy notice dismissal is saved in
-              browser storage. This site does not currently run analytics
-              tracking.
+              Information you provide may include your name, email, phone,
+              company, service interest, project details, preferred consultation
+              time, and client portal account details. Contact and booking
+              requests are stored securely in our hosted database. Newsletter
+              addresses are stored only after you opt in. Our client portal
+              uses authentication cookies to keep accounts secure.
             </p>
           </section>
           <section>
@@ -66,10 +65,10 @@ export default function PrivacyPolicyPage() {
               3. How We Share Your Information
             </h2>
             <p className="mt-3 font-body text-sm leading-relaxed text-brisk-steel">
-              We share information only with trusted service providers needed
-              to operate our services, when required by law, or as part of a
-              business transfer. We do not share personal data with advertisers
-              or unrelated third parties.
+              We use hosting, database, authentication, and email providers to
+              operate the website and respond to requests. Optional Meta
+              analytics/advertising events are disabled unless configured and
+              you consent. We do not sell personal information.
             </p>
           </section>
           <section>
@@ -77,10 +76,10 @@ export default function PrivacyPolicyPage() {
               4. Data Retention
             </h2>
             <p className="mt-3 font-body text-sm leading-relaxed text-brisk-steel">
-              We retain personal information for as long as needed to provide
-              services and meet legal obligations. Contact inquiries are
-              retained for a maximum of three years. You may request deletion
-              by contacting us.
+              We retain requests and account information while needed to respond
+              to inquiries, provide services, and meet legal obligations.
+              We remove newsletter addresses when you withdraw consent. You may
+              also request access, correction, or deletion by contacting us.
             </p>
           </section>
           <section>
@@ -88,10 +87,11 @@ export default function PrivacyPolicyPage() {
               5. Cookies and Browser Storage
             </h2>
             <p className="mt-3 font-body text-sm leading-relaxed text-brisk-steel">
-              This website does not currently use analytics or advertising
-              cookies. Dismissing the privacy notice is remembered in local
-              browser storage on your device. You can also clear browser
-              storage through your browser settings.
+              Secure sign-in uses essential authentication storage. Optional
+              Meta analytics are loaded only after consent and only when a
+              Pixel ID is configured. Your choice is saved in local browser
+              storage. You can reopen Cookie Preferences in the website footer
+              at any time to change your choice.
             </p>
           </section>
           <section>

@@ -2,8 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import SmoothInput from "@/components/SmoothInput";
-import Link from "next/link";
-import { contactDetails } from "@/data/siteContent";
 
 type ContactFormProps = {
   defaultService?: string;
@@ -12,8 +10,9 @@ type ContactFormProps = {
 export default function ContactForm({ defaultService = "" }: ContactFormProps) {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error" | "">("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
 
@@ -30,35 +29,43 @@ export default function ContactForm({ defaultService = "" }: ContactFormProps) {
     const company = String(formData.get("company") ?? "").trim();
     const need = String(formData.get("need") ?? "").trim();
     const details = String(formData.get("details") ?? "").trim();
+    const website = String(formData.get("website") ?? "");
+    const analyticsConsent = window.localStorage.getItem("brisk-analytics-consent") === "accepted";
 
-    if (!name || !email || !details) {
-      setMessageType("error");
-      setMessage("Please complete your name, email, and project details.");
-      return;
-    }
-
-    const subject = encodeURIComponent(`Project inquiry from ${name}`);
-    const body = encodeURIComponent(
-      [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        phone ? `Phone: ${phone}` : "",
-        company ? `Company: ${company}` : "",
-        `Service: ${need}`,
-        "",
-        details,
-      ]
-        .filter((line) => line !== "")
-        .join("\n"),
-    );
-
+    setIsSubmitting(true);
     try {
-      window.location.href = `mailto:${contactDetails.email}?subject=${subject}&body=${body}`;
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, phone, company, service: need, details, website, analyticsConsent }),
+      });
+      const result = (await response.json()) as {
+        success?: boolean;
+        notificationSent?: boolean;
+        eventId?: string;
+        error?: string;
+      };
+      if (!response.ok) throw new Error(result.error ?? "Unable to submit your request.");
+
+      window.dispatchEvent(
+        new CustomEvent("brisk:meta-event", { detail: { event: "Lead", eventId: result.eventId } }),
+      );
       setMessageType("success");
-      setMessage("Your email app should open with a draft. Send it there to reach our team.");
-    } catch {
+      setMessage(
+        result.notificationSent
+          ? "Your request was received. Our team will be in touch."
+          : "Your request was safely received. Team email notification is temporarily unavailable.",
+      );
+      form.reset();
+    } catch (error) {
       setMessageType("error");
-      setMessage(`We couldn't open your email app. Please email ${contactDetails.email} directly.`);
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "We couldn't submit your request. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -68,6 +75,10 @@ export default function ContactForm({ defaultService = "" }: ContactFormProps) {
       onSubmit={handleSubmit}
       className="mt-6 space-y-4 sm:mt-7 sm:space-y-5"
     >
+      <div className="absolute -left-[10000px]" aria-hidden="true">
+        <label htmlFor="contact-website">Leave this field empty</label>
+        <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-name" className="mb-1.5 block font-body text-sm font-medium text-brisk-ink/75">
@@ -186,12 +197,13 @@ export default function ContactForm({ defaultService = "" }: ContactFormProps) {
       </div>
       <button
         type="submit"
+        disabled={isSubmitting}
         className="brisk-action brisk-action--cyan inline-flex"
       >
         <span className="brisk-action__shadow" aria-hidden="true" />
         <span className="brisk-action__edge" aria-hidden="true" />
         <span className="brisk-action__front px-6 py-3 font-body text-sm font-semibold">
-          Send Message <span aria-hidden="true" className="ml-1">-&gt;</span>
+          {isSubmitting ? "Sending..." : "Send Message"} <span aria-hidden="true" className="ml-1">-&gt;</span>
         </span>
       </button>
       {message && (
@@ -201,14 +213,6 @@ export default function ContactForm({ defaultService = "" }: ContactFormProps) {
           className={`font-body text-sm ${messageType === "error" ? "text-red-700" : "text-emerald-700"}`}
         >
           {message}
-          {messageType === "success" && (
-            <>
-              {" "}
-              <Link href="/thank-you" className="font-semibold underline underline-offset-2">
-                Continue
-              </Link>
-            </>
-          )}
         </p>
       )}
     </form>
