@@ -50,8 +50,9 @@ Vercel Project Settings → Environment Variables:
 - `NEXT_PUBLIC_META_PIXEL_ID` when Meta provides the Pixel ID
 - `META_ACCESS_TOKEN` and `META_GRAPH_API_VERSION` for server-side Conversions API events (server-only)
 
-Apply `supabase/migrations/202612150001_initial_backend.sql` to the Supabase
-project before enabling the forms. Configure Supabase Auth email confirmation,
+Apply every SQL file in `supabase/migrations/` to the Supabase project in
+filename order before enabling the forms. This includes the follow-up migration
+that fixes the submission rate-limit function. Configure Supabase Auth email confirmation,
 the production site URL, and redirect URL `https://YOUR_DOMAIN/auth/callback`
 (or allow that path in the redirect URL pattern).
 The SQL migration enables row-level security, hashes rate-limit identities,

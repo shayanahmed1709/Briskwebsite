@@ -53,8 +53,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               Start a conversation
             </h2>
             <p className="mt-2 max-w-xl font-body text-sm leading-relaxed text-brisk-steel">
-              Share your goals and timeline. We&apos;ll prepare a message in
-              your email app so you can send it directly to our team.
+              Share your goals and timeline. Your request will be sent securely
+              to the BRISK team, who will follow up with you.
             </p>
             <ContactForm defaultService={defaultService} />
           </section>

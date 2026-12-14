@@ -655,6 +655,12 @@ h6 {
     box-shadow 250ms ease;
 }
 
+.mobile-menu-button--light {
+  border-color: rgba(11, 27, 51, 0.16);
+  background: rgba(255, 255, 255, 0.9);
+  color: #0b1b33;
+}
+
 .mobile-menu-button:focus-visible {
   outline: 2px solid #00c2ff;
   outline-offset: 3px;
