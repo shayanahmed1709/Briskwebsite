@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import ActionLink from "./ActionLink";
 
 const links = [
@@ -17,12 +18,17 @@ const links = [
 ];
 
 export default function Nav() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [hoveredLink, setHoveredLink] = useState<string | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const indicatorRef = useRef<HTMLDivElement>(null);
+  const lightPage = pathname.startsWith("/portal") ||
+    pathname.startsWith("/admin") ||
+    ["/book-assessment", "/privacy-policy", "/terms", "/thank-you"].includes(pathname);
+  const darkHeader = scrolled || lightPage;
 
   useEffect(() => {
     if (!hoveredLink || !indicatorRef.current) {
@@ -60,24 +66,24 @@ export default function Nav() {
     <motion.header
       className="fixed top-0 left-0 right-0 z-50 w-full"
       animate={{
-        backgroundColor: scrolled
+        backgroundColor: darkHeader
           ? "rgba(255,255,255,0.78)"
           : "rgba(255,255,255,0)",
       }}
       transition={{ duration: 0.3 }}
       style={{
-        backdropFilter: scrolled ? "blur(16px)" : "blur(0px)",
-        WebkitBackdropFilter: scrolled ? "blur(16px)" : "blur(0px)",
-        borderBottom: scrolled
+        backdropFilter: darkHeader ? "blur(16px)" : "blur(0px)",
+        WebkitBackdropFilter: darkHeader ? "blur(16px)" : "blur(0px)",
+        borderBottom: darkHeader
           ? "1px solid rgba(11,27,51,0.06)"
           : "1px solid transparent",
-        boxShadow: scrolled ? "0 8px 30px rgba(11,27,51,0.05)" : "none",
+        boxShadow: darkHeader ? "0 8px 30px rgba(11,27,51,0.05)" : "none",
       }}
     >
       <nav aria-label="Main navigation" className="mx-auto flex h-[72px] max-w-[1400px] items-center justify-between px-6 md:px-10">
         <Link href="/#home" aria-label="BRISK home" className="shrink-0">
           <Image
-            src={scrolled
+            src={darkHeader
               ? "/logo/logo-primary-transparent-dark.svg"
               : "/logo/logo-primary-transparent-light.svg"}
             alt="BRISK"
@@ -96,10 +102,9 @@ export default function Nav() {
                 href={link.href}
                 onMouseEnter={() => setHoveredLink(link.id)}
                 onMouseLeave={() => setHoveredLink(null)}
-                className="font-body text-[13px] font-medium transition-colors duration-200"
-                style={{ color: "rgba(232,237,245,0.6)" }}
-                onMouseOver={(event) => { event.currentTarget.style.color = "#00C2FF"; }}
-                onMouseOut={(event) => { event.currentTarget.style.color = "rgba(232,237,245,0.6)"; }}
+                className={`font-body text-[13px] font-medium transition-colors duration-200 hover:text-brisk-cyan ${
+                  darkHeader ? "text-brisk-ink/70" : "text-white/70"
+                }`}
               >
                 {link.label}
               </Link>
@@ -133,13 +138,13 @@ export default function Nav() {
             onKeyDown={(event) => {
               if (event.key === "Escape") setIsMenuOpen(false);
             }}
-            className="mobile-menu-button xl:hidden"
+            className={`mobile-menu-button xl:hidden${darkHeader ? " mobile-menu-button--light" : ""}`}
           >
             <span className="mobile-menu-button__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26">
-                <rect x="2" y="4" width="20" height="3" rx="1.5" fill="#f0f0f0" />
-                <rect x="2" y="10.5" width="20" height="3" rx="1.5" fill="#f0f0f0" />
-                <rect x="2" y="17" width="20" height="3" rx="1.5" fill="#f0f0f0" />
+                <rect x="2" y="4" width="20" height="3" rx="1.5" fill="currentColor" />
+                <rect x="2" y="10.5" width="20" height="3" rx="1.5" fill="currentColor" />
+                <rect x="2" y="17" width="20" height="3" rx="1.5" fill="currentColor" />
               </svg>
             </span>
             <span className="mobile-menu-button__label" aria-hidden="true">MENU</span>

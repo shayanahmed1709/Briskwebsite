@@ -17,6 +17,7 @@ export default function ServicesPage() {
       intro="From your perimeter to your endpoints, cloud, and code, BRISK builds and operates security programs that stop threats before they become breaches."
       cards={cybersecurityServices}
       cta={{
+        href: "/book-assessment",
         title: "Not sure where to start?",
         body: "Book a free 30-minute security assessment. We'll review your current posture and identify your biggest risks - no commitment required. Contact brisk.protect@gmail.com or call 03175988177.",
         label: "Book Free Assessment",

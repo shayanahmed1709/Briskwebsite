@@ -38,7 +38,7 @@ export default function Contact() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <ActionLink
-              href="mailto:brisk.protect@gmail.com?subject=Free%20Security%20Assessment"
+              href="/book-assessment"
               variant="cyan"
               frontClassName="px-7 py-3 font-body text-sm font-semibold shadow-soft"
             >
