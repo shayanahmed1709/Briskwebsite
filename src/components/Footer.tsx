@@ -4,6 +4,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import SmoothInput from "@/components/SmoothInput";
+import SocialLinks from "@/components/SocialLinks";
 import { contactDetails } from "@/data/siteContent";
 
 const socialLayerOffsets = [
@@ -225,6 +226,7 @@ export default function Footer() {
               </svg>
             </SocialIconLink>
           </ul>
+          <SocialLinks className="mt-3" />
         </div>
 
         <div className="col-span-2 min-w-0 md:col-span-1">

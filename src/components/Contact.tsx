@@ -3,6 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import ActionLink from "./ActionLink";
+import SocialLinks from "@/components/SocialLinks";
 import TextAnimate from "@/components/ui/TextAnimate";
 
 export default function Contact() {
@@ -72,6 +73,7 @@ export default function Contact() {
               Karachi, Pakistan
             </p>
           </div>
+          <SocialLinks className="mt-6 flex justify-center" variant="light" />
         </motion.div>
       </div>
     </div>
