@@ -4,7 +4,13 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
-export default function PortalAuthForm({ mode }: { mode: "login" | "signup" }) {
+export default function PortalAuthForm({
+  mode,
+  nextPath = "/portal",
+}: {
+  mode: "login" | "signup";
+  nextPath?: string;
+}) {
   const router = useRouter();
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -41,7 +47,7 @@ export default function PortalAuthForm({ mode }: { mode: "login" | "signup" }) {
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        router.replace("/portal");
+        router.replace(nextPath);
         router.refresh();
       }
     } catch (error) {
@@ -95,7 +101,11 @@ export default function PortalAuthForm({ mode }: { mode: "login" | "signup" }) {
         </span>
       </label>
       <button disabled={isSubmitting} className="rounded-full bg-brisk-ink px-6 py-3 font-body text-sm font-semibold text-white disabled:opacity-60">
-        {isSubmitting ? "Please wait..." : mode === "login" ? "Sign in" : "Request client access"}
+        {isSubmitting
+          ? "Please wait..."
+          : mode === "login"
+            ? "Sign in"
+            : "Request client access"}
       </button>
       {message && <p role="status" aria-live="polite" className="text-sm text-brisk-steel">{message}</p>}
     </form>
