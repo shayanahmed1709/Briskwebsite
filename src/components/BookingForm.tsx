@@ -47,7 +47,7 @@ export default function BookingForm() {
       setMessage(
         result.notificationSent
           ? "Your consultation request is in. Our team will confirm the time by email."
-          : "Your request was saved. Team email notification is temporarily unavailable.",
+          : "Your request was saved. Team email notifications will start after the Resend sender domain is verified.",
       );
       form.reset();
     } catch (error) {

@@ -54,7 +54,7 @@ export default function ContactForm({ defaultService = "" }: ContactFormProps) {
       setMessage(
         result.notificationSent
           ? "Your request was received. Our team will be in touch."
-          : "Your request was safely received. Team email notification is temporarily unavailable.",
+          : "Your request was safely received. Team email notifications will start after the Resend sender domain is verified.",
       );
       form.reset();
     } catch (error) {

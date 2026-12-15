@@ -74,7 +74,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#030508] text-white">
-      <div className="mx-auto grid max-w-[1320px] grid-cols-2 gap-x-5 gap-y-6 px-6 py-8 md:gap-8 md:px-10 md:py-12 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1.4fr]">
+      <div className="mx-auto grid max-w-[1320px] grid-cols-2 gap-x-5 gap-y-6 px-6 py-8 md:gap-8 md:px-10 md:py-12 lg:grid-cols-[1.2fr_1.35fr_0.75fr_1.35fr]">
         <div className="col-span-2 min-w-0 md:col-span-1">
           <Link
             href="/#home"
@@ -101,7 +101,7 @@ export default function Footer() {
               Explore
             </h2>
             <nav className="mt-3" aria-label="Explore pages">
-              <ExploreLinks className="brisk-footer-explore__links grid grid-cols-2 gap-x-3 gap-y-1" />
+              <ExploreLinks className="brisk-footer-explore__links grid grid-cols-3 gap-x-3 gap-y-1" />
             </nav>
           </div>
           <details className="brisk-footer-explore brisk-footer-explore--mobile">
@@ -177,6 +177,7 @@ export default function Footer() {
                 name="email"
                 type="email"
                 autoComplete="email"
+                placeholder="Enter your email"
                 required
                 wrapperClassName="min-w-0 flex-1"
               />
