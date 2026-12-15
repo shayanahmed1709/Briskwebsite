@@ -58,14 +58,23 @@ the production site URL, and redirect URL `https://YOUR_DOMAIN/auth/callback`
 The SQL migration enables row-level security, hashes rate-limit identities,
 and creates all backend tables and policies.
 
-After confirming a BRISK administrator account in Supabase Auth, promote only
-that account using the Supabase SQL editor:
+Administrator accounts are not created through the public client signup page.
+Create the first administrator once in Supabase Auth:
+
+1. Open **Authentication → Users → Add user** in the Supabase dashboard.
+2. Enter the administrator email and a strong temporary password.
+3. Mark the user as confirmed (or have them confirm the email).
+4. Copy the user's UUID from the Auth users table.
+5. Promote only that account using the Supabase SQL editor:
 
 ```sql
 update public.profiles
 set role = 'admin', account_status = 'approved'
-where email = 'YOUR_ADMIN_EMAIL';
+where id = 'YOUR_AUTH_USER_UUID';
 ```
+
+The administrator can then sign in at `/admin`. The login page redirects
+non-administrator accounts back to the client portal.
 
 Public contact and consultation forms save to the dashboard and attempt team
 email notification. A consultation is a preferred-time request, not a calendar
