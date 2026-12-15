@@ -70,11 +70,25 @@ Create the first administrator once in Supabase Auth:
 ```sql
 update public.profiles
 set role = 'admin', account_status = 'approved'
-where id = 'YOUR_AUTH_USER_UUID';
+where email = 'YOUR_ADMIN_EMAIL';
 ```
 
 The administrator can then sign in at `/admin`. The login page redirects
 non-administrator accounts back to the client portal.
+
+If the promotion query reports zero rows, apply
+`supabase/migrations/202612150003_backfill_missing_profiles.sql` first. This
+creates missing profile rows for existing Supabase Auth users without changing
+their roles or approval status.
+
+If login reports `Invalid API key`, verify the Vercel production environment
+has the URL and **anon/publishable key** from the same Supabase project:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+
+Use the anon/publishable key, never the service-role or secret key. Redeploy
+after changing either variable.
 
 Public contact and consultation forms save to the dashboard and attempt team
 email notification. A consultation is a preferred-time request, not a calendar
