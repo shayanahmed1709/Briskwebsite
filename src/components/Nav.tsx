@@ -14,7 +14,6 @@ const links = [
   { id: "case-studies", label: "Case Studies", href: "/case-studies" },
   { id: "industries", label: "Industries", href: "/industries" },
   { id: "threat-intelligence", label: "Threat Intelligence", href: "/threat-intelligence" },
-  { id: "case-study-cta", label: "Case Study", href: "/case-studies" },
 ];
 
 export default function Nav() {

@@ -1,18 +1,11 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import SmoothInput from "@/components/SmoothInput";
 import SocialLinks from "@/components/SocialLinks";
 import { contactDetails } from "@/data/siteContent";
-
-const socialLayerOffsets = [
-  "group-hover:-translate-x-1 group-hover:translate-y-1",
-  "group-hover:-translate-x-2 group-hover:translate-y-2",
-  "group-hover:-translate-x-3 group-hover:translate-y-3",
-  "group-hover:-translate-x-4 group-hover:translate-y-4",
-];
 
 const exploreLinks = [
   { href: "/about", label: "ABOUT" },
@@ -33,52 +26,6 @@ function ExploreLinks({ className }: { className: string }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-function SocialIconLink({
-  href,
-  label,
-  accent,
-  children,
-}: {
-  href: string;
-  label: string;
-  accent: string;
-  children: ReactNode;
-}) {
-  return (
-    <li className="group relative">
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`BRISK on ${label}`}
-        className="relative isolate flex h-11 w-11 items-center justify-center rounded-[15px] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brisk-cyan"
-      >
-        {[0, 1, 2, 3].map((layer) => (
-          <span
-            key={layer}
-            aria-hidden="true"
-            className={`absolute inset-0 rounded-[15px] border transition duration-300 ${socialLayerOffsets[layer]} group-hover:rotate-[-25deg] ${
-              layer === 0 ? "opacity-30" : "opacity-0 group-hover:opacity-70"
-            }`}
-            style={{ borderColor: accent, transitionDelay: `${layer * 35}ms` }}
-          />
-        ))}
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 origin-bottom scale-y-0 rounded-[15px] transition-transform duration-300 group-hover:scale-y-100"
-          style={{ backgroundColor: accent }}
-        />
-        <span className="relative z-10 flex h-5 w-5 items-center justify-center">
-          {children}
-        </span>
-      </a>
-      <span className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#212121] px-2 py-1 font-body text-[10px] text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
-        {label}
-      </span>
-    </li>
   );
 }
 
@@ -127,7 +74,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#030508] text-white">
-      <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-x-5 gap-y-6 px-6 py-8 md:gap-8 md:px-10 md:py-12 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1.4fr]">
+      <div className="mx-auto grid max-w-[1320px] grid-cols-2 gap-x-5 gap-y-6 px-6 py-8 md:gap-8 md:px-10 md:py-12 lg:grid-cols-[1.2fr_0.8fr_0.8fr_1.4fr]">
         <div className="col-span-2 min-w-0 md:col-span-1">
           <Link
             href="/#home"
@@ -206,27 +153,7 @@ export default function Footer() {
             </a>
           </div>
           <p className="mt-1 font-body text-xs text-white/65">{contactDetails.location}</p>
-          <ul className="mt-4 flex items-center gap-4">
-            <SocialIconLink
-              href="https://linkedin.com/company/brisk-cyber"
-              label="LinkedIn"
-              accent="#0A66C2"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.34 18V9.84H5.63V18h2.71ZM6.98 8.73a1.57 1.57 0 1 0 0-3.14 1.57 1.57 0 0 0 0 3.14ZM18.38 18v-4.47c0-2.4-1.28-3.52-2.99-3.52a2.58 2.58 0 0 0-2.33 1.28V9.84h-2.71V18h2.71v-4.03c0-1.06.2-2.08 1.51-2.08 1.29 0 1.31 1.2 1.31 2.15V18h2.5Z" />
-              </svg>
-            </SocialIconLink>
-            <SocialIconLink
-              href="https://github.com/shayanahmed1709/Briskwebsite"
-              label="GitHub"
-              accent="#00C2FF"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.2 3.26.92.1-.73.39-1.2.71-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.11-.28-.5-1.42.11-2.95 0 0 .94-.3 3.06 1.14a10.6 10.6 0 0 1 5.57 0c2.12-1.44 3.06-1.14 3.06-1.14.61 1.53.22 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
-              </svg>
-            </SocialIconLink>
-          </ul>
-          <SocialLinks className="mt-3" />
+          <SocialLinks className="mt-4" />
         </div>
 
         <div className="col-span-2 min-w-0 md:col-span-1">
@@ -288,7 +215,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-3 px-6 py-4 font-body text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between sm:gap-4 md:px-10 md:py-5">
+        <div className="mx-auto flex max-w-[1320px] flex-col gap-3 px-6 py-4 font-body text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between sm:gap-4 md:px-10 md:py-5">
           <p>© {new Date().getFullYear()} BRISK. ALL RIGHTS RESERVED.</p>
           <nav aria-label="Legal">
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
